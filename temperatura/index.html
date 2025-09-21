@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>conversión de temperatura</title>
+</head>
+<body>
+  <h2>Conversor de Temperatura</h2>
+  <label for="celsius">Ingresa la temperatura en ¡celsius:</label>
+  <input type="text" id="celsius">
+  <button onclick="convertir()">Convertir</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function celsiusAFahrenheit(celsius) {
+      return (celsius * 9/5) + 32;
+    }
+
+    function celsiusAKelvin(celsius) {
+      return celsius + 273.15;
+    }
+
+    function convertir() {
+      let entrada = document.getElementById("celsius").value;
+      let temperatura = parseFloat(entrada);
+
+      if (!isNaN(temperatura)) {
+        let fahrenheit = celsiusAFahrenheit(temperatura);
+        let kelvin = celsiusAKelvin(temperatura);
+
+        document.getElementById("resultado").innerHTML =
+          `✅ Grados Fahrenheit: ${fahrenheit} <br> ✅ Grados Kelvin: ${kelvin}`;
+      } else {
+        document.getElementById("resultado").innerHTML =
+          "⚠️ Error: Debes ingresar un número válido.";
+      }
+    }
+  </script>
+</body>
+</html>
